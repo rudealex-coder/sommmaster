@@ -1,6 +1,79 @@
 import React, { useMemo, useState } from "react";
 
 const wines = [
+  // WHITE
+  {
+    id: "michael-david-rose",
+    name: "Michael David Rosé",
+    producer: "Michael David",
+    category: "White",
+    style: "Rosé",
+    origin: "Lodi, California",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 12,
+    par: 18,
+    sold7Days: 14,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ahi Tuna Poke / Blackened Mahi Mahi Tacos",
+    story: "A dry, fruit-forward California rosé that works well with seafood, spice, and warm-weather dining.",
+  },
+  {
+    id: "domaines-ott-rose",
+    name: "Domaines Ott “By Ott” Rosé",
+    producer: "Domaines Ott",
+    category: "White",
+    style: "Provence Rosé",
+    origin: "Provence, France",
+    glassPrice: null,
+    bottlePrice: 64,
+    currentBottles: 8,
+    par: 12,
+    sold7Days: 4,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Lobster Spring Rolls / Bungalow Salad",
+    story: "A Provence rosé with a more premium story, ideal for guests who want a refined dry rosé.",
+  },
+  {
+    id: "sager-verdier-sancerre",
+    name: "Sager & Verdier Sancerre",
+    producer: "Sager & Verdier",
+    category: "White",
+    style: "Sancerre / Sauvignon Blanc",
+    origin: "Loire Valley, France",
+    glassPrice: null,
+    bottlePrice: 84,
+    currentBottles: 6,
+    par: 10,
+    sold7Days: 3,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ahi Tuna Poke / Seafood / Salads",
+    story: "A classic Loire Sauvignon Blanc style with mineral freshness and high acidity.",
+  },
+  {
+    id: "martin-ray-sauv-blanc",
+    name: "Martin Ray Sauvignon Blanc",
+    producer: "Martin Ray",
+    category: "White",
+    style: "Sauvignon Blanc",
+    origin: "Russian River Valley, California",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 18,
+    par: 24,
+    sold7Days: 16,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Coconut Shrimp / Crab Cakes / Salads",
+    story: "A softer California Sauvignon Blanc with citrus and tropical fruit, easy for seafood pairings.",
+  },
   {
     id: "dog-point-sb",
     name: "Dog Point Sauvignon Blanc",
@@ -13,12 +86,155 @@ const wines = [
     currentBottles: 8,
     par: 24,
     sold7Days: 42,
-    distributor: "Chambers & Chambers",
-    nextEta: "5 days",
+    distributor: "TBD",
+    nextEta: "TBD",
     availability: "Limited",
     bestPairing: "Ahi Tuna Poke / Thai Shrimp & Scallops",
-    story:
-      "Marlborough is famous for intensely aromatic Sauvignon Blanc with grapefruit, passion fruit, and bright acidity.",
+    story: "Marlborough is famous for intensely aromatic Sauvignon Blanc with grapefruit, passion fruit, and bright acidity.",
+  },
+  {
+    id: "esperto-pinot-grigio",
+    name: "Esperto by Livio Felluga Pinot Grigio",
+    producer: "Livio Felluga / Esperto",
+    category: "White",
+    style: "Pinot Grigio",
+    origin: "Delle Venezie, Italy",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 14,
+    par: 18,
+    sold7Days: 11,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Bungalow Salad / Guacamole / Light seafood",
+    story: "A light, crisp Italian Pinot Grigio for guests who want a clean dry white.",
+  },
+  {
+    id: "ponzi-pinot-gris",
+    name: "Ponzi Pinot Gris",
+    producer: "Ponzi",
+    category: "White",
+    style: "Pinot Gris",
+    origin: "Willamette Valley, Oregon",
+    glassPrice: 16,
+    bottlePrice: 59,
+    currentBottles: 10,
+    par: 18,
+    sold7Days: 13,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Chilean Sea Bass / Macadamia Fresh Catch",
+    story: "Oregon Pinot Gris has more body and texture than basic Pinot Grigio while staying fresh.",
+  },
+  {
+    id: "marietta-riesling",
+    name: "Marietta “Nadi” Riesling",
+    producer: "Marietta",
+    category: "White",
+    style: "Riesling",
+    origin: "Cienega Valley, California",
+    glassPrice: null,
+    bottlePrice: 64,
+    currentBottles: 6,
+    par: 10,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Thai Shrimp & Scallops / Spicy dishes",
+    story: "Riesling is useful for spice, sweetness, and aromatic seafood pairings.",
+  },
+  {
+    id: "conundrum-white",
+    name: "Conundrum White Blend",
+    producer: "Conundrum",
+    category: "White",
+    style: "White Blend",
+    origin: "California",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 15,
+    par: 18,
+    sold7Days: 9,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Thai Shrimp & Scallops / Goat Cheese Dip",
+    story: "A fruit-driven white blend that works well with spice and sweet-savory sauces.",
+  },
+  {
+    id: "ballard-lane-chardonnay",
+    name: "Ballard Lane Chardonnay",
+    producer: "Ballard Lane",
+    category: "White",
+    style: "Chardonnay",
+    origin: "California",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 16,
+    par: 20,
+    sold7Days: 12,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Chicken / Crab Cakes / Seafood",
+    story: "An approachable California Chardonnay for guests who want a familiar white.",
+  },
+  {
+    id: "raeburn-chardonnay",
+    name: "Raeburn Chardonnay",
+    producer: "Raeburn",
+    category: "White",
+    style: "Chardonnay",
+    origin: "Sonoma County, California",
+    glassPrice: 17,
+    bottlePrice: 63,
+    currentBottles: 10,
+    par: 16,
+    sold7Days: 8,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Seafood / Chicken / Rich sauces",
+    story: "Sonoma Chardonnay with more polish and richness than the entry California option.",
+  },
+  {
+    id: "buehler-chardonnay",
+    name: "Buehler Chardonnay",
+    producer: "Buehler",
+    category: "White",
+    style: "Chardonnay",
+    origin: "Russian River Valley, California",
+    glassPrice: 19,
+    bottlePrice: 71,
+    currentBottles: 8,
+    par: 14,
+    sold7Days: 7,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Crab Cakes / Sea Bass / Macadamia Fresh Catch",
+    story: "Russian River Chardonnay balances richness with cooler-climate freshness.",
+  },
+  {
+    id: "ramey-chardonnay",
+    name: "Ramey Wine Cellars Chardonnay",
+    producer: "Ramey Wine Cellars",
+    category: "White",
+    style: "Premium Chardonnay",
+    origin: "Russian River Valley, California",
+    glassPrice: null,
+    bottlePrice: 100,
+    currentBottles: 5,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium seafood / richer entrées",
+    story: "A premium California Chardonnay option for guests wanting a higher-end bottle.",
   },
   {
     id: "macrostie-chard",
@@ -32,12 +248,357 @@ const wines = [
     currentBottles: 4,
     par: 18,
     sold7Days: 21,
-    distributor: "RNDC",
+    distributor: "TBD",
     nextEta: "Backordered",
     availability: "Backorder",
     bestPairing: "Chilean Sea Bass / Macadamia Fresh Catch",
-    story:
-      "Sonoma Coast gives Chardonnay richness and freshness together, making it strong with seafood and richer sauces.",
+    story: "Sonoma Coast gives Chardonnay richness and freshness together, making it strong with seafood and richer sauces.",
+  },
+  {
+    id: "cakebread-chardonnay",
+    name: "Cakebread Chardonnay",
+    producer: "Cakebread",
+    category: "White",
+    style: "Napa Chardonnay",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 106,
+    currentBottles: 6,
+    par: 10,
+    sold7Days: 3,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium seafood / lobster / chicken",
+    story: "A well-known Napa Chardonnay name that guests may recognize as a premium bottle.",
+  },
+  {
+    id: "montelena-chardonnay",
+    name: "Chateau Montelena Chardonnay",
+    producer: "Chateau Montelena",
+    category: "White",
+    style: "Napa Chardonnay",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 133,
+    currentBottles: 3,
+    par: 6,
+    sold7Days: 1,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium seafood / special occasion bottle",
+    story: "A historic Napa producer and premium Chardonnay option with strong name recognition.",
+  },
+
+  // SPARKLING & CHAMPAGNE
+  {
+    id: "mionetto-prosecco",
+    name: "Mionetto Brut Prosecco",
+    producer: "Mionetto",
+    category: "Sparkling & Champagne",
+    style: "Prosecco",
+    origin: "Treviso, Italy",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 31,
+    par: 24,
+    sold7Days: 18,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "In Stock",
+    bestPairing: "Coconut Shrimp / Crab Cakes",
+    story: "Treviso Prosecco is light, fresh, bubbly, and easy to sell as a first glass with appetizers.",
+  },
+  {
+    id: "gloria-ferrer-rose",
+    name: "Gloria Ferrer Blanc de Noirs Rosé",
+    producer: "Gloria Ferrer",
+    category: "Sparkling & Champagne",
+    style: "Sparkling Rosé",
+    origin: "Carneros, California",
+    glassPrice: 16,
+    bottlePrice: 59,
+    currentBottles: 6,
+    par: 18,
+    sold7Days: 16,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Limited",
+    bestPairing: "Lobster Spring Rolls / Ahi Poke",
+    story: "Blanc de Noirs sparkling rosé gives bubbles plus berry character, making it more expressive than standard Prosecco.",
+  },
+  {
+    id: "iron-horse-wedding-cuvee",
+    name: "Iron Horse “Wedding Cuvée”",
+    producer: "Iron Horse",
+    category: "Sparkling & Champagne",
+    style: "Sparkling Wine",
+    origin: "Russian River Valley, California",
+    glassPrice: null,
+    bottlePrice: 106,
+    currentBottles: 4,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Celebration / seafood appetizers",
+    story: "A premium California sparkling wine for celebrations and special occasion tables.",
+  },
+  {
+    id: "veuve-clicquot",
+    name: "Veuve Clicquot",
+    producer: "Veuve Clicquot",
+    category: "Sparkling & Champagne",
+    style: "Champagne",
+    origin: "Reims, France",
+    glassPrice: null,
+    bottlePrice: 128,
+    currentBottles: 5,
+    par: 10,
+    sold7Days: 3,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Celebration / oysters / seafood",
+    story: "A globally recognized Champagne name that guests know and trust for celebrations.",
+  },
+  {
+    id: "bollinger-special-cuvee",
+    name: "Bollinger “Special Cuvée”",
+    producer: "Bollinger",
+    category: "Sparkling & Champagne",
+    style: "Champagne",
+    origin: "Champagne, France",
+    glassPrice: null,
+    bottlePrice: 148,
+    currentBottles: 3,
+    par: 6,
+    sold7Days: 1,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium celebration / seafood / richer dishes",
+    story: "A fuller-bodied premium Champagne for guests looking for a more serious bottle.",
+  },
+
+  // RED
+  {
+    id: "argyle-pinot-noir",
+    name: "Argyle Bloom House Pinot Noir",
+    producer: "Argyle",
+    category: "Red",
+    style: "Pinot Noir",
+    origin: "Willamette Valley, Oregon",
+    glassPrice: 17,
+    bottlePrice: 63,
+    currentBottles: 12,
+    par: 18,
+    sold7Days: 12,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ahi Tuna Poke / Filet Mignon Salad",
+    story: "Willamette Valley Pinot Noir is lighter, fresher, and useful when guests want red wine with seafood.",
+  },
+  {
+    id: "calera-pinot-noir",
+    name: "Calera by Duckhorn Pinot Noir",
+    producer: "Calera by Duckhorn",
+    category: "Red",
+    style: "Pinot Noir",
+    origin: "Central Coast, California",
+    glassPrice: 16,
+    bottlePrice: 59,
+    currentBottles: 10,
+    par: 16,
+    sold7Days: 9,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Filet salad / salmon-style fish / lighter red pairings",
+    story: "A California Pinot Noir with more fruit and approachability for guests wanting a smooth red.",
+  },
+  {
+    id: "cline-fog-swept-pinot",
+    name: "Cline “Fog Swept” Pinot Noir",
+    producer: "Cline",
+    category: "Red",
+    style: "Pinot Noir",
+    origin: "Sonoma Coast, California",
+    glassPrice: 19,
+    bottlePrice: 71,
+    currentBottles: 8,
+    par: 14,
+    sold7Days: 8,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Wagyu French Dip / Filet Mignon Salad",
+    story: "Coastal fog helps Pinot Noir keep freshness while developing smooth red fruit.",
+  },
+  {
+    id: "guigal-cotes-du-rhone",
+    name: "E. Guigal Côtes du Rhône",
+    producer: "E. Guigal",
+    category: "Red",
+    style: "Rhône Red Blend",
+    origin: "Rhône Valley, France",
+    glassPrice: null,
+    bottlePrice: 59,
+    currentBottles: 7,
+    par: 10,
+    sold7Days: 3,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Pork ribs / burger / grilled dishes",
+    story: "A classic Rhône red blend with spice and dark fruit, useful for guests wanting Old World red.",
+  },
+  {
+    id: "reciprocity-merlot",
+    name: "Reciprocity Merlot",
+    producer: "Reciprocity",
+    category: "Red",
+    style: "Merlot",
+    origin: "Paso Robles, California",
+    glassPrice: null,
+    bottlePrice: 58,
+    currentBottles: 6,
+    par: 10,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Burger / ribs / steak alternatives",
+    story: "A softer California red for guests who want something rounder than Cabernet.",
+  },
+  {
+    id: "duckhorn-merlot",
+    name: "Duckhorn Merlot",
+    producer: "Duckhorn",
+    category: "Red",
+    style: "Merlot",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 106,
+    currentBottles: 4,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Filet / ribeye / premium red option",
+    story: "Duckhorn is a well-known Napa producer with strong recognition for Merlot.",
+  },
+  {
+    id: "inkblot-cab-franc",
+    name: "Inkblot by Michael David Cabernet Franc",
+    producer: "Michael David",
+    category: "Red",
+    style: "Cabernet Franc",
+    origin: "Lodi, California",
+    glassPrice: null,
+    bottlePrice: 68,
+    currentBottles: 5,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ribs / burger / grilled dishes",
+    story: "A Lodi Cabernet Franc with ripe fruit and a unique alternative-red story.",
+  },
+  {
+    id: "trouble-maker-red",
+    name: "Trouble Maker by Austin Hope Red Blend",
+    producer: "Austin Hope",
+    category: "Red",
+    style: "Red Blend",
+    origin: "Paso Robles, California",
+    glassPrice: 17,
+    bottlePrice: 68,
+    currentBottles: 12,
+    par: 18,
+    sold7Days: 10,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ribs / burger / steak",
+    story: "A Paso Robles red blend for guests who want something bold, smooth, and fruit-forward.",
+  },
+  {
+    id: "caymus-suisun-walking-fool",
+    name: "Caymus Suisun Walking Fool Red Blend",
+    producer: "Caymus Suisun",
+    category: "Red",
+    style: "Red Blend",
+    origin: "Suisun Valley, California",
+    glassPrice: null,
+    bottlePrice: 88,
+    currentBottles: 5,
+    par: 10,
+    sold7Days: 3,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ribeye / filet / rich dishes",
+    story: "A recognizable Caymus-family red blend with ripe California fruit and premium appeal.",
+  },
+  {
+    id: "finca-decero-malbec",
+    name: "Finca Decero Malbec",
+    producer: "Finca Decero",
+    category: "Red",
+    style: "Malbec",
+    origin: "Agrelo-Mendoza, Argentina",
+    glassPrice: 16,
+    bottlePrice: 59,
+    currentBottles: 16,
+    par: 18,
+    sold7Days: 12,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "In Stock",
+    bestPairing: "Ribeye / Filet / Pork Ribs",
+    story: "Mendoza Malbec brings plum, blackberry, and smooth tannin, making it an easy Cabernet alternative for steak.",
+  },
+  {
+    id: "ballard-lane-cab",
+    name: "Ballard Lane Cabernet Sauvignon",
+    producer: "Ballard Lane",
+    category: "Red",
+    style: "Cabernet Sauvignon",
+    origin: "California",
+    glassPrice: 15,
+    bottlePrice: 55,
+    currentBottles: 18,
+    par: 24,
+    sold7Days: 16,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Burger / ribs / steak",
+    story: "An approachable California Cabernet for guests who want a familiar red.",
+  },
+  {
+    id: "daou-cab",
+    name: "DAOU Cabernet Sauvignon",
+    producer: "DAOU",
+    category: "Red",
+    style: "Cabernet Sauvignon",
+    origin: "Paso Robles, California",
+    glassPrice: 17,
+    bottlePrice: 63,
+    currentBottles: 14,
+    par: 20,
+    sold7Days: 15,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Ribeye / Filet / Wagyu Burger",
+    story: "Paso Robles Cabernet with ripe fruit and enough structure for steak pairings.",
   },
   {
     id: "austin-hope-cab",
@@ -51,69 +612,83 @@ const wines = [
     currentBottles: 19,
     par: 24,
     sold7Days: 28,
-    distributor: "Southern Glazer's",
-    nextEta: "2 days",
+    distributor: "TBD",
+    nextEta: "TBD",
     availability: "In Stock",
     bestPairing: "Ribeye / Filet / Wagyu Burger",
-    story:
-      "Paso Robles warmth gives this Cabernet plush dark fruit and a full-bodied steakhouse style.",
+    story: "Paso Robles warmth gives this Cabernet plush dark fruit and a full-bodied steakhouse style.",
   },
   {
-    id: "mionetto-prosecco",
-    name: "Mionetto Brut Prosecco",
-    producer: "Mionetto",
-    category: "Sparkling",
-    style: "Prosecco",
-    origin: "Treviso, Italy",
-    glassPrice: 15,
-    bottlePrice: 55,
-    currentBottles: 31,
-    par: 24,
-    sold7Days: 18,
-    distributor: "RNDC",
-    nextEta: "3 days",
-    availability: "In Stock",
-    bestPairing: "Coconut Shrimp / Crab Cakes",
-    story:
-      "Treviso Prosecco is light, fresh, bubbly, and easy to sell as a first glass with appetizers.",
-  },
-  {
-    id: "gloria-ferrer-rose",
-    name: "Gloria Ferrer Blanc de Noirs Rosé",
-    producer: "Gloria Ferrer",
-    category: "Sparkling",
-    style: "Sparkling Rosé",
-    origin: "California",
-    glassPrice: 16,
-    bottlePrice: 59,
-    currentBottles: 6,
-    par: 18,
-    sold7Days: 16,
-    distributor: "RNDC",
-    nextEta: "7 days",
-    availability: "Limited",
-    bestPairing: "Lobster Spring Rolls / Ahi Poke",
-    story:
-      "Blanc de Noirs sparkling rosé gives bubbles plus berry character, making it more expressive than standard Prosecco.",
-  },
-  {
-    id: "finca-decero-malbec",
-    name: "Finca Decero Malbec",
-    producer: "Finca Decero",
+    id: "martin-ray-synthesis-cab",
+    name: "Martin Ray “Synthesis” Cabernet Sauvignon",
+    producer: "Martin Ray",
     category: "Red",
-    style: "Mendoza Malbec",
-    origin: "Agrelo-Mendoza, Argentina",
-    glassPrice: 16,
-    bottlePrice: 59,
-    currentBottles: 16,
-    par: 18,
+    style: "Napa Cabernet Sauvignon",
+    origin: "Napa Valley, California",
+    glassPrice: 25,
+    bottlePrice: 95,
+    currentBottles: 10,
+    par: 16,
     sold7Days: 12,
-    distributor: "Chambers & Chambers",
-    nextEta: "4 days",
-    availability: "In Stock",
-    bestPairing: "Ribeye / Filet / Pork Ribs",
-    story:
-      "Mendoza Malbec brings plum, blackberry, and smooth tannin, making it an easy Cabernet alternative for steak.",
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Filet / Ribeye / Wagyu French Dip",
+    story: "A premium Napa Cabernet by the glass for guests wanting a more serious steakhouse-style red.",
+  },
+  {
+    id: "bella-union-cab",
+    name: "Bella Union by Far Niente Cabernet Sauvignon",
+    producer: "Bella Union by Far Niente",
+    category: "Red",
+    style: "Napa Cabernet Sauvignon",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 115,
+    currentBottles: 4,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium steak bottle / special occasion",
+    story: "A premium Napa Cabernet with Far Niente family name recognition.",
+  },
+  {
+    id: "montelena-cab",
+    name: "Chateau Montelena Cabernet Sauvignon",
+    producer: "Chateau Montelena",
+    category: "Red",
+    style: "Napa Cabernet Sauvignon",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 145,
+    currentBottles: 3,
+    par: 6,
+    sold7Days: 1,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium steak bottle / special occasion",
+    story: "A historic Napa Cabernet producer and high-end bottle option.",
+  },
+  {
+    id: "caymus-cab",
+    name: "Caymus Cabernet Sauvignon",
+    producer: "Caymus",
+    category: "Red",
+    style: "Napa Cabernet Sauvignon",
+    origin: "Napa Valley, California",
+    glassPrice: null,
+    bottlePrice: 157,
+    currentBottles: 4,
+    par: 8,
+    sold7Days: 2,
+    distributor: "TBD",
+    nextEta: "TBD",
+    availability: "Unknown",
+    bestPairing: "Premium steak bottle / special occasion",
+    story: "A widely recognized Napa Cabernet for guests looking for a luxury red bottle.",
   },
 ];
 
@@ -394,6 +969,13 @@ const staff = [
     quizScores: {},
   },
 ];
+const managerAccounts = [
+  { name: "Autor", pin: "1111" },
+  { name: "Scott", pin: "2222" },
+  { name: "Anthony", pin: "3333" },
+  { name: "Chad", pin: "4444" },
+  { name: "Steph", pin: "5555" },
+];
 
 function Card({ children, className = "" }) {
   return <div className={`rounded-2xl bg-white shadow-sm ${className}`}>{children}</div>;
@@ -481,6 +1063,9 @@ export default function App() {
   const [selectedTrainingId, setSelectedTrainingId] = useState(trainingModules[0].id);
   const [staffRows, setStaffRows] = useState(staff);
   const [selectedStaff, setSelectedStaff] = useState("Alex");
+  const [activeManager, setActiveManager] = useState(null);
+const [managerLogin, setManagerLogin] = useState({ name: "Autor", pin: "" });
+const [quoteRows, setQuoteRows] = useState(distributorQuotes);
 
   const selectedWine = cellarRows.find((w) => w.id === selectedWineId) || cellarRows[0];
 
@@ -539,7 +1124,7 @@ export default function App() {
     return enrichedWines
       .filter((w) => w.risk !== "Low" || w.reorderGap > 0)
       .map((w) => {
-        const quotes = distributorQuotes.filter((q) => q.wineId === w.id);
+        const quotes = quoteRows.filter((q) => q.wineId === w.id);
         const inStockQuotes = quotes.filter(
           (q) => q.status !== "Backorder" && q.availableCases > 0
         );
@@ -551,7 +1136,7 @@ export default function App() {
         return { wine: w, bestPrice, fastest, quotes };
       })
       .sort((a, b) => (a.wine.risk === "High" ? -1 : 1));
-  }, [enrichedWines]);
+  }, [enrichedWines, quoteRows]);
 
   const trainingSummary = useMemo(() => {
     const totalAssignments = staffRows.length * trainingModules.length;
@@ -614,6 +1199,37 @@ export default function App() {
     );
   }
 
+function loginManager() {
+  const manager = managerAccounts.find(
+    (m) => m.name === managerLogin.name && m.pin === managerLogin.pin
+  );
+
+  if (manager) {
+    setActiveManager(manager);
+    setManagerLogin({ ...managerLogin, pin: "" });
+  } else {
+    alert("Incorrect manager PIN");
+  }
+}
+
+function logoutManager() {
+  setActiveManager(null);
+}
+
+function updateQuote(index, field, value) {
+  setQuoteRows((prev) =>
+    prev.map((quote, i) => {
+      if (i !== index) return quote;
+
+      const numericFields = ["caseCost", "bottleCost", "availableCases"];
+      return {
+        ...quote,
+        [field]: numericFields.includes(field) ? Number(value || 0) : value,
+      };
+    })
+  );
+}
+
   function completeTraining(staffName, moduleId) {
     setStaffRows((prev) =>
       prev.map((person) => {
@@ -634,6 +1250,7 @@ export default function App() {
 
   const tabs = [
     { id: "dashboard", label: "Dashboard", symbol: "▦" },
+    { id: "manager", label: "Manager", symbol: "🔒" },
     { id: "cellar", label: "Cellar", symbol: "▤" },
     { id: "pos", label: "POS Sales", symbol: "$" },
     { id: "training", label: "Staff Training", symbol: "◆" },
@@ -676,7 +1293,7 @@ export default function App() {
           </div>
         </header>
 
-        <nav className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-9">
+        <nav className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-10">
           {tabs.map((item) => (
             <button
               key={item.id}
@@ -692,6 +1309,216 @@ export default function App() {
             </button>
           ))}
         </nav>
+
+        {tab === "manager" && (
+  <div className="space-y-4">
+    <Card className="p-5">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="text-2xl font-semibold">Manager login</h2>
+          <p className="mt-1 text-sm text-zinc-600">
+            Managers can update distributor pricing, availability, ETA, and ordering info.
+          </p>
+        </div>
+
+        {activeManager ? (
+          <div className="flex items-center gap-2">
+            <Pill tone="good">Logged in: {activeManager.name}</Pill>
+            <Button variant="outline" onClick={logoutManager}>
+              Log out
+            </Button>
+          </div>
+        ) : (
+          <Pill tone="warn">Manager access required</Pill>
+        )}
+      </div>
+
+      {!activeManager && (
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          <label className="text-sm font-medium">
+            Manager
+            <select
+              className="mt-1 w-full rounded-2xl border p-3"
+              value={managerLogin.name}
+              onChange={(e) =>
+                setManagerLogin({ ...managerLogin, name: e.target.value })
+              }
+            >
+              {managerAccounts.map((manager) => (
+                <option key={manager.name}>{manager.name}</option>
+              ))}
+            </select>
+          </label>
+
+          <label className="text-sm font-medium">
+            PIN
+            <input
+              className="mt-1 w-full rounded-2xl border p-3"
+              type="password"
+              value={managerLogin.pin}
+              onChange={(e) =>
+                setManagerLogin({ ...managerLogin, pin: e.target.value })
+              }
+              placeholder="Enter manager PIN"
+            />
+          </label>
+
+          <div className="flex items-end">
+            <Button className="w-full" onClick={loginManager}>
+              Login
+            </Button>
+          </div>
+        </div>
+      )}
+    </Card>
+
+    {activeManager && (
+      <>
+        <Card className="p-5">
+          <h3 className="text-xl font-semibold">Ordering price admin</h3>
+          <p className="mt-1 text-sm text-zinc-600">
+            Edit case cost, bottle cost, availability, ETA, and distributor status.
+            These values feed the Distributor tab and Smart Order Plan.
+          </p>
+
+          <div className="mt-4 overflow-x-auto rounded-2xl border">
+            <table className="w-full min-w-[1100px] text-left text-sm">
+              <thead className="bg-zinc-100 text-zinc-600">
+                <tr>
+                  <th className="p-4">Wine</th>
+                  <th className="p-4">Distributor</th>
+                  <th className="p-4">Product</th>
+                  <th className="p-4">Case Cost</th>
+                  <th className="p-4">Bottle Cost</th>
+                  <th className="p-4">Available Cases</th>
+                  <th className="p-4">ETA</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4">Match</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {quoteRows.map((quote, index) => {
+                  const wine = cellarRows.find((w) => w.id === quote.wineId);
+
+                  return (
+                    <tr key={`${quote.wineId}-${quote.distributor}-${index}`} className="border-t">
+                      <td className="p-4 font-semibold">{wine?.name}</td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-44 rounded-xl border p-2"
+                          value={quote.distributor}
+                          onChange={(e) =>
+                            updateQuote(index, "distributor", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-64 rounded-xl border p-2"
+                          value={quote.product}
+                          onChange={(e) =>
+                            updateQuote(index, "product", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-24 rounded-xl border p-2"
+                          type="number"
+                          value={quote.caseCost}
+                          onChange={(e) =>
+                            updateQuote(index, "caseCost", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-24 rounded-xl border p-2"
+                          type="number"
+                          value={quote.bottleCost}
+                          onChange={(e) =>
+                            updateQuote(index, "bottleCost", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-24 rounded-xl border p-2"
+                          type="number"
+                          value={quote.availableCases}
+                          onChange={(e) =>
+                            updateQuote(index, "availableCases", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <input
+                          className="w-28 rounded-xl border p-2"
+                          value={quote.eta}
+                          onChange={(e) =>
+                            updateQuote(index, "eta", e.target.value)
+                          }
+                        />
+                      </td>
+
+                      <td className="p-4">
+                        <select
+                          className="w-36 rounded-xl border p-2"
+                          value={quote.status}
+                          onChange={(e) =>
+                            updateQuote(index, "status", e.target.value)
+                          }
+                        >
+                          <option>In Stock</option>
+                          <option>Limited</option>
+                          <option>Backorder</option>
+                          <option>Unknown</option>
+                        </select>
+                      </td>
+
+                      <td className="p-4">
+                        <select
+                          className="w-36 rounded-xl border p-2"
+                          value={quote.match}
+                          onChange={(e) =>
+                            updateQuote(index, "match", e.target.value)
+                          }
+                        >
+                          <option>Exact</option>
+                          <option>Comparable</option>
+                          <option>Substitute</option>
+                        </select>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+
+        <Card className="p-5">
+          <h3 className="text-xl font-semibold">Manager PINs for prototype</h3>
+          <div className="mt-4 grid gap-3 md:grid-cols-5">
+            {managerAccounts.map((manager) => (
+              <div key={manager.name} className="rounded-2xl bg-zinc-100 p-4 text-sm">
+                <p className="font-semibold">{manager.name}</p>
+                <p className="text-zinc-500">PIN: {manager.pin}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </>
+    )}
+  </div>
+)}
 
         {tab === "dashboard" && (
           <div className="space-y-6">
@@ -1215,7 +2042,7 @@ export default function App() {
                     </thead>
 
                     <tbody>
-                      {distributorQuotes
+                      {quoteRows
                         .filter((q) => q.wineId === selectedWine.id)
                         .map((q) => (
                           <tr key={`${q.distributor}-${q.product}`} className="border-t">
